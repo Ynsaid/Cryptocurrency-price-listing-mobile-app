@@ -26,7 +26,7 @@ class RecyclerViewAdapter(private val cryptoList: List<Crypto>) :RecyclerView.Ad
         val crypto = cryptoList[position]
         holder.name.text = crypto.name
         holder.symbol.text = crypto.symbol
-        holder.price.text = "$${crypto.price_usd}"
+        holder.price.text = "$${crypto.priceusd}"
         val iconResId = getIconForCrypto(crypto.symbol)
         holder.icon.setImageResource(iconResId)
     }
