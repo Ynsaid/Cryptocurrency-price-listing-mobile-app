@@ -15,7 +15,7 @@ retrofit = "2.11.0"
 serializationJson = "1.7.3"
 retrofitSerialization = "1.0.0"
 coil = "2.7.0"
-vico = "1.16.0"
+vico = "2.0.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

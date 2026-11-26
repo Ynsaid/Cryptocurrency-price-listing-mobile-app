@@ -41,4 +41,17 @@ class CoinRepository {
             emptyList()
         }
     }
+
+    suspend fun getBitcoinPrices(): List<Double> {
+        return try {
+            val history = api.getBitcoinHistory()
+            val days = history.data ?: emptyList()
+            days.takeLast(30).mapNotNull { day ->
+                day.close ?: day.priceClose ?: day.price
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            emptyList()
+        }
+    }
 }

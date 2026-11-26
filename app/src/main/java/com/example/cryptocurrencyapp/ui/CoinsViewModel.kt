@@ -13,6 +13,8 @@ import kotlinx.coroutines.launch
 data class CoinsUiState(
     val isLoading: Boolean = false,
     val coins: List<Coin> = emptyList(),
+    val bitcoinPrices: List<Double> = emptyList(),
+    val isBitcoinChartLoading: Boolean = false,
     val errorMessage: String? = null,
     val searchQuery: String = ""
 )
@@ -26,6 +28,7 @@ class CoinsViewModel(
 
     init {
         loadCoins()
+        loadBitcoinChart()
     }
 
     fun loadCoins() {
@@ -54,6 +57,19 @@ class CoinsViewModel(
                         errorMessage = null
                     )
                 }
+            }
+        }
+    }
+
+    fun loadBitcoinChart() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isBitcoinChartLoading = true) }
+            val prices = repository.getBitcoinPrices()
+            _uiState.update {
+                it.copy(
+                    bitcoinPrices = prices,
+                    isBitcoinChartLoading = false
+                )
             }
         }
     }
